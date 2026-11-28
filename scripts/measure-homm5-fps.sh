@@ -14,7 +14,7 @@ LOG="${LOG:-/tmp/homm5-fps-measure.log}"
 [ -f "$GAME" ] || { echo "no game exe at $GAME"; exit 2; }
 
 if pmset -g | grep -q "lowpowermode *1"; then
-  echo "WARN: Low Power Mode is on; the host caps to 40 fps regardless of the setting."
+  echo "WARN: Low Power Mode is on; the host paces itself at 30-40 fps regardless of the setting."
 fi
 case "$(pmset -g batt | head -1)" in
   *"Battery Power"*) echo "WARN: on battery; plug in for a 120 fps run." ;;

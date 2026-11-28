@@ -26,9 +26,24 @@ scripts/run-homm5.sh        launch with the hash gate checked before the window 
 scripts/measure-homm5-fps.sh  the port's own frame-rate report, with the cap it ran under
 scripts/diag-homm5.sh       renders with missing-sampler tracing for bug hunting
 scripts/make-app.sh         wrap the build in a double-clickable .app (Finder, Dock, Steam)
+scripts/flatten-install.sh  build the flat folder the port expects, without touching your install
+tests/run-tests.sh          behavioural tests for the scripts above
+tests/mutate.sh             the mutation campaign behind MUTATION-RESULTS.md
 patches/ghidra-macos.patch  two edits Ghidra 12.1.3 on macOS forces on the kit
 notes/experience-homm5.md   the lessons: what broke, what the symptom looked like, what fixed it
 ```
+
+## Tests
+
+```sh
+tests/run-tests.sh     # 22 behavioural checks against fixtures, no game install needed
+tests/mutate.sh        # breaks the scripts on purpose and reports what the suite catches
+```
+
+The suite covers the two things that can hurt a user: the flatten step must never write through a
+symlink into their game install, and the launcher must refuse an executable whose SHA-256 does not
+match the build. Mutation results are in [MUTATION-RESULTS.md](MUTATION-RESULTS.md) — 5 of 8 mutants
+caught, 2 equivalent mutants explained, 1 known gap.
 
 ## Quick start
 

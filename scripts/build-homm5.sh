@@ -20,18 +20,8 @@ export JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home 2>/dev/null || echo /opt
 [ -x "$GHIDRA/support/analyzeHeadless" ] || { echo "no Ghidra at $GHIDRA (set GHIDRA_HOME)"; exit 2; }
 [ -x .venv/bin/python ] || { python3 -m venv .venv && .venv/bin/pip -q install capstone pefile numpy Pillow; }
 
-echo "== flatten: link everything except the executable"
-mkdir -p "$FLAT"
-for f in "$INSTALL"/bin/*; do
-  case "$(basename "$f")" in H5_Game.exe) continue;; esac
-  ln -sf "$f" "$FLAT"/
-done
-for d in data datals music video profiles hwcursors DuelPresets Editor _CommonRedist; do
-  [ -e "$INSTALL/$d" ] && ln -sfn "$INSTALL/$d" "$FLAT/$d"
-done
-[ -e "$INSTALL/splash.bmp" ] && ln -sf "$INSTALL/splash.bmp" "$FLAT/splash.bmp"
-rm -f "$FLAT/H5_Game.exe"     # never copy through a link into the user's install
-cp "$EXE" "$FLAT/H5_Game.exe"
+echo "== flatten"
+"/flatten-install.sh" || exit 1
 
 echo "== ghidra: game executable"
 .venv/bin/python tools/setup.py --game-dir "$PWD" --install "$FLAT" \
