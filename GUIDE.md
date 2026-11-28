@@ -6,6 +6,10 @@ CrossOver, no Rosetta — from files we bought on Steam, using
 
 One working install: MacBook Pro 14" (M1 Pro), macOS 27.2, 2026-11-28.
 
+> **Just want it running?** [README.md](README.md) has the short numbered path for each route — GOG,
+> Steam, or a build you already have. This document is the long form: what each step does, why the
+> traps exist, and what the evidence says.
+
 ---
 
 ## 0. Read this before you start
