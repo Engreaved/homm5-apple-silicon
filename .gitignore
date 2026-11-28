@@ -1,0 +1,8 @@
+*.exe
+*.dll
+*.pak
+*.bin
+*.sav
+original/
+build/
+.venv/
